@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<style>
+    form {
+        width: 50%;
+        margin:auto;
+        padding: 20px;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .btn {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+    }
+  
+</style>
+
+    <form method="post">
+        {% csrf_token %}
+        <h2>Add Author Here</h2>
+        {{ author | crispy }}
+        <button type="submit" class="btn btn-primary">Add Author</button>
+    </form>
+{% endblock %}
